@@ -12,7 +12,7 @@ from pages.components import note_panel, source_insight_panel, source_panel
 from pages.stream_app.utils import setup_page
 
 load_dotenv()
-setup_page("📒 Open Notebook", sidebar_state="collapsed")
+setup_page("Hikma", sidebar_state="collapsed")
 
 if "object_id" not in st.query_params:
     st.switch_page("pages/2_📒_Notebooks.py")

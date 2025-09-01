@@ -12,14 +12,14 @@ from pages.components.model_selector import model_selector
 from pages.stream_app.utils import setup_page
 
 setup_page(
-    "🤖 Models",
+    "Models",
     only_check_mandatory_models=False,
     stop_on_model_error=False,
     skip_model_check=True,
 )
 
 
-st.title("🤖 Models")
+st.title("Models")
 
 provider_status = {}
 
@@ -173,7 +173,7 @@ You can test models in the [Transformations](Transformations) page.
 """)
 
 # Language Models Section
-st.subheader("🗣️ Language Models")
+st.subheader("Language Models")
 with st.container(border=True):
     col1, col2 = st.columns([2, 1])
 
@@ -187,7 +187,7 @@ with st.container(border=True):
                     st.markdown(f"• {model.provider}/{model.name}")
                 with subcol2:
                     if st.button(
-                        "🗑️", key=f"delete_lang_{model.id}", help="Delete model"
+                        "Delete", key=f"delete_lang_{model.id}", help="Delete model"
                     ):
                         models_service.delete_model(model.id)
                         st.rerun()
@@ -244,15 +244,15 @@ with st.container(border=True):
         or not default_models.default_transformation_model
     ):
         st.warning(
-            "⚠️ Please select a Chat Model and Transformation Model - these are required for Open Notebook to function properly."
+            "Please select a Chat Model and Transformation Model - these are required for the app to function properly."
         )
     elif not default_models.default_tools_model:
         st.info(
-            "💡 Consider selecting a Tools Model for better tool calling capabilities (recommended: OpenAI or Anthropic models)."
+            "Consider selecting a Tools Model for better tool calling capabilities (recommended: OpenAI or Anthropic models)."
         )
 
 # Embedding Models Section
-st.subheader("🔍 Embedding Models")
+st.subheader("Embedding Models")
 with st.container(border=True):
     col1, col2 = st.columns([2, 1])
 
@@ -266,7 +266,7 @@ with st.container(border=True):
                     st.markdown(f"• {model.provider}/{model.name}")
                 with subcol2:
                     if st.button(
-                        "🗑️", key=f"delete_emb_{model.id}", help="Delete model"
+                        "Delete", key=f"delete_emb_{model.id}", help="Delete model"
                     ):
                         models_service.delete_model(model.id)
                         st.rerun()
@@ -280,19 +280,19 @@ with st.container(border=True):
             "Used for semantic search and embeddings",
             "embedding",
         )
-        st.warning("⚠️ Changing embedding models requires regenerating all embeddings")
+        st.warning("Changing embedding models requires regenerating all embeddings")
 
         # Show warning if no default embedding model is selected
         if not default_models.default_embedding_model:
             st.warning(
-                "⚠️ Please select a default Embedding Model - this is required for search functionality."
+                "Please select a default Embedding Model - this is required for search functionality."
             )
 
     with col2:
         add_model_form("embedding", "main", available_providers)
 
 # Text-to-Speech Models Section
-st.subheader("🎙️ Text-to-Speech Models")
+st.subheader("Text-to-Speech Models")
 with st.container(border=True):
     col1, col2 = st.columns([2, 1])
 
@@ -306,7 +306,7 @@ with st.container(border=True):
                     st.markdown(f"• {model.provider}/{model.name}")
                 with subcol2:
                     if st.button(
-                        "🗑️", key=f"delete_tts_{model.id}", help="Delete model"
+                        "Delete", key=f"delete_tts_{model.id}", help="Delete model"
                     ):
                         models_service.delete_model(model.id)
                         st.rerun()
@@ -324,13 +324,13 @@ with st.container(border=True):
 
         # Show info if no default TTS model is selected
         if not default_models.default_text_to_speech_model:
-            st.info("ℹ️ Select a default TTS model to enable podcast generation.")
+            st.info("Select a default TTS model to enable podcast generation.")
 
     with col2:
         add_model_form("text_to_speech", "main", available_providers)
 
 # Speech-to-Text Models Section
-st.subheader("🎤 Speech-to-Text Models")
+st.subheader("Speech-to-Text Models")
 with st.container(border=True):
     col1, col2 = st.columns([2, 1])
 
@@ -344,7 +344,7 @@ with st.container(border=True):
                     st.markdown(f"• {model.provider}/{model.name}")
                 with subcol2:
                     if st.button(
-                        "🗑️", key=f"delete_stt_{model.id}", help="Delete model"
+                        "Delete", key=f"delete_stt_{model.id}", help="Delete model"
                     ):
                         models_service.delete_model(model.id)
                         st.rerun()

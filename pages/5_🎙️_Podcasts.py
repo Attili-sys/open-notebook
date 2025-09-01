@@ -8,7 +8,7 @@ from api.podcast_api_service import podcast_api_service
 from open_notebook.database.repository import repo_query
 from pages.stream_app.utils import setup_page
 
-setup_page("🎙️ Podcasts", only_check_mandatory_models=False)
+setup_page("Podcasts", only_check_mandatory_models=False)
 
 # Service instance is imported above
 
@@ -23,7 +23,7 @@ def confirm_delete_episode(episode_id, episode_name):
 
     col_confirm1, col_confirm2 = st.columns(2)
     with col_confirm1:
-        if st.button("✅ Yes, Delete", type="primary"):
+        if st.button("Yes, Delete", type="primary"):
             success = delete_episode(episode_id)
             if success:
                 st.success("Episode deleted successfully!")
@@ -32,7 +32,7 @@ def confirm_delete_episode(episode_id, episode_name):
                 st.error("Failed to delete episode")
 
     with col_confirm2:
-        if st.button("❌ Cancel"):
+        if st.button("Cancel"):
             st.rerun()
 
 
@@ -48,7 +48,7 @@ def confirm_delete_speaker_profile(profile_id, profile_name):
     usage_count = usage_map.get(profile_name, 0)
 
     if usage_count > 0:
-        st.error(f"❌ **Cannot delete this speaker profile!**")
+        st.error(f"Cannot delete this speaker profile!")
         st.write(
             f"This speaker profile is currently used by **{usage_count} episode profile(s)**."
         )
@@ -67,17 +67,17 @@ def confirm_delete_speaker_profile(profile_id, profile_name):
             for ep_name in using_episodes:
                 st.write(f"• {ep_name}")
 
-        if st.button("❌ Close"):
+        if st.button("Close"):
             st.rerun()
         return
 
     # Safe to delete - no usage
-    st.write("✅ This speaker profile is not used by any episode profiles.")
+    st.write("This speaker profile is not used by any episode profiles.")
     st.write("This action cannot be undone.")
 
     col_confirm1, col_confirm2 = st.columns(2)
     with col_confirm1:
-        if st.button("✅ Yes, Delete", type="primary"):
+        if st.button("Yes, Delete", type="primary"):
             success = delete_speaker_profile(profile_id)
             if success:
                 st.success("Speaker profile deleted!")
@@ -86,7 +86,7 @@ def confirm_delete_speaker_profile(profile_id, profile_name):
                 st.error("Failed to delete speaker profile")
 
     with col_confirm2:
-        if st.button("❌ Cancel"):
+        if st.button("Cancel"):
             st.rerun()
 
 
@@ -97,7 +97,7 @@ def confirm_delete_episode_profile(profile_id, profile_name):
 
     col_confirm1, col_confirm2 = st.columns(2)
     with col_confirm1:
-        if st.button("✅ Yes, Delete", type="primary"):
+        if st.button("Yes, Delete", type="primary"):
             success = delete_episode_profile(profile_id)
             if success:
                 st.success("Episode profile deleted!")
@@ -106,17 +106,17 @@ def confirm_delete_episode_profile(profile_id, profile_name):
                 st.error("Failed to delete episode profile")
 
     with col_confirm2:
-        if st.button("❌ Cancel"):
+        if st.button("Cancel"):
             st.rerun()
 
 
 @st.fragment
 def speaker_management_fragment():
     """Fragment for managing speakers within the dialog"""
-    st.subheader("🎙️ Speakers (1-4 speakers)")
+    st.subheader("Speakers (1-4 speakers)")
 
     # Add Speaker button at top
-    if st.button("➕ Add Speaker", disabled=len(st.session_state.dialog_speakers) >= 4):
+    if st.button("Add Speaker", disabled=len(st.session_state.dialog_speakers) >= 4):
         st.session_state.dialog_speakers.append(
             {"name": "", "voice_id": "", "backstory": "", "personality": ""}
         )
@@ -133,7 +133,7 @@ def speaker_management_fragment():
             with col_delete:
                 # Individual delete button for each speaker
                 if st.button(
-                    "🗑️",
+                    "Delete",
                     key=f"delete_speaker_{i}",
                     help=f"Delete Speaker {i + 1}",
                     disabled=len(st.session_state.dialog_speakers) <= 1,
@@ -184,9 +184,9 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
         ]
 
     if mode == "create":
-        st.subheader("🎤 Create New Speaker Profile")
+        st.subheader("Create New Speaker Profile")
     elif mode == "edit":
-        st.subheader("✏️ Edit Speaker Profile")
+        st.subheader("Edit Speaker Profile")
         # Load existing profile data
         if profile_id and "dialog_loaded" not in st.session_state:
             speaker_profiles = fetch_speaker_profiles()
@@ -199,14 +199,14 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
                 st.session_state.dialog_tts_provider = profile.get("tts_provider", "")
                 st.session_state.dialog_tts_model = profile.get("tts_model", "")
     elif mode == "select":
-        st.subheader("⚙️ Configure Speaker for Episode")
+        st.subheader("Configure Speaker for Episode")
 
         # Fetch available speaker profiles
         speaker_profiles = fetch_speaker_profiles()
 
         if not speaker_profiles:
             st.warning("No speaker profiles available. Create one first.")
-            if st.button("✅ Create New Speaker Profile"):
+            if st.button("Create New Speaker Profile"):
                 # Clear current session state and switch to create mode
                 for key in [
                     "dialog_speakers",
@@ -262,7 +262,7 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
                 (sp for sp in speaker_profiles if sp["name"] == selected_speaker), None
             )
             if selected_profile:
-                with st.expander(f"🎤 Preview: {selected_speaker}", expanded=True):
+                with st.expander(f"Preview: {selected_speaker}", expanded=True):
                     st.write(
                         f"**Description:** {selected_profile.get('description', 'N/A')}"
                     )
@@ -281,7 +281,7 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            if st.button("✅ Assign Speaker", type="primary"):
+            if st.button("Assign Speaker", type="primary"):
                 if episode_context and selected_speaker:
                     # Update episode profile with selected speaker
                     episode_profiles = fetch_episode_profiles()
@@ -323,7 +323,7 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
                     st.error("Please select a speaker profile")
 
         with col2:
-            if st.button("➕ Create New Speaker"):
+            if st.button("Create New Speaker"):
                 # Clear current session state and switch to create mode
                 for key in [
                     "dialog_speakers",
@@ -341,7 +341,7 @@ def speaker_configuration_dialog(mode="create", profile_id=None, episode_context
                 st.rerun()
 
         with col3:
-            if st.button("❌ Cancel"):
+            if st.button("Cancel"):
                 st.rerun()
 
         return
@@ -644,7 +644,7 @@ def analyze_speaker_usage(speakers, episodes):
 def render_speaker_info_inline(speaker_config, speaker_profiles):
     """Render speaker information inline within episode profile cards"""
     if not speaker_config:
-        st.warning("⚠️ No speaker profile assigned")
+        st.warning("No speaker profile assigned")
         return
 
     # Find the matching speaker profile
@@ -655,11 +655,11 @@ def render_speaker_info_inline(speaker_config, speaker_profiles):
             break
 
     if not speaker_profile:
-        st.error(f"❌ Speaker profile '{speaker_config}' not found")
+        st.error(f"Speaker profile '{speaker_config}' not found")
         return
 
     # Display speaker info
-    st.write(f"**🎤 Speaker Profile:** {speaker_config}")
+    st.write(f"**Speaker Profile:** {speaker_config}")
     st.write(
         f"**TTS:** {speaker_profile.get('tts_provider', 'N/A')}/{speaker_profile.get('tts_model', 'N/A')}"
     )
@@ -675,16 +675,16 @@ def render_speaker_info_inline(speaker_config, speaker_profiles):
 
 def render_episode_profiles_section():
     """Render episode profiles in the main area"""
-    st.subheader("📺 Episode Profiles")
+    st.subheader("Episode Profiles")
 
     # Fetch data
     episode_profiles = fetch_episode_profiles()
     speaker_profiles = fetch_speaker_profiles()
 
     # Create new episode profile section
-    with st.expander("➕ Create New Episode Profile", expanded=False):
+    with st.expander("Create New Episode Profile", expanded=False):
         # AI Model Configuration outside form for reactivity
-        st.subheader("🤖 AI Model Configuration")
+        st.subheader("AI Model Configuration")
         col_ai1, col_ai2 = st.columns(2)
 
         with col_ai1:
@@ -800,7 +800,7 @@ def render_episode_profiles_section():
 
                 with col_actions:
                     if st.button(
-                        "⚙️ Configure Speaker",
+                        "Configure Speaker",
                         key=f"config_speaker_{profile['id']}",
                         help="Configure speaker profile",
                     ):
@@ -808,17 +808,17 @@ def render_episode_profiles_section():
                             "select", episode_context=profile["id"]
                         )
 
-                    if st.button("✏️ Edit", key=f"edit_ep_{profile['id']}"):
+                    if st.button("Edit", key=f"edit_ep_{profile['id']}"):
                         st.session_state[f"edit_episode_{profile['id']}"] = True
                         st.rerun()
 
-                    if st.button("📋 Duplicate", key=f"dup_ep_{profile['id']}"):
+                    if st.button("Duplicate", key=f"dup_ep_{profile['id']}"):
                         success = duplicate_episode_profile(profile["id"])
                         if success:
                             st.success("Profile duplicated!")
                             st.rerun()
 
-                    if st.button("🗑️ Delete", key=f"del_ep_{profile['id']}"):
+                    if st.button("Delete", key=f"del_ep_{profile['id']}"):
                         confirm_delete_episode_profile(profile["id"], profile["name"])
 
                 # Show briefing
@@ -832,7 +832,7 @@ def render_episode_profiles_section():
 
                 # Edit form (if in edit mode)
                 if st.session_state.get(f"edit_episode_{profile['id']}", False):
-                    st.subheader("✏️ Edit Episode Profile")
+                    st.subheader("Edit Episode Profile")
 
                     # AI models outside form for reactivity
                     col5, col6 = st.columns(2)
@@ -945,7 +945,7 @@ def render_episode_profiles_section():
 
                         col7, col8 = st.columns(2)
                         with col7:
-                            if st.form_submit_button("💾 Save Changes"):
+                            if st.form_submit_button("Save Changes"):
                                 success = update_episode_profile(
                                     profile["id"],
                                     {
@@ -1043,14 +1043,14 @@ def render_speaker_profiles_sidebar():
 
 
 # Main page title
-st.title("🎙️ Podcast Generator")
+st.title("Podcast Generator")
 st.markdown("Manage your podcast episodes and configurations")
 
 # Create tabs
 episodes_tab, templates_tab = st.tabs(["Episodes", "Templates"])
 
 with episodes_tab:
-    st.header("📻 Episodes")
+    st.header("Episodes")
 
     existing_episodes = asyncio.run(
         repo_query("select count() from podcast_episode group all")
@@ -1076,7 +1076,7 @@ with episodes_tab:
     # Refresh button
     col1, col2 = st.columns([1, 4])
     with col1:
-        if st.button("🔄 Refresh", help="Refresh episode status"):
+        if st.button("Refresh", help="Refresh episode status"):
             st.rerun()
 
     # Fetch and display episodes
@@ -1103,7 +1103,7 @@ with episodes_tab:
 
         # Display running episodes first
         if status_groups["running"]:
-            st.subheader("🔄 Currently Processing")
+            st.subheader("Currently Processing")
             for episode in status_groups["running"]:
                 with st.container(border=True):
                     col1, col2, col3 = st.columns([3, 1, 1])
@@ -1121,13 +1121,11 @@ with episodes_tab:
                             )
 
                     with col3:
-                        st.markdown(
-                            f"{get_status_emoji(episode.get('job_status', 'unknown'))} Processing..."
-                        )
+                        st.markdown("Processing...")
 
         # Display completed episodes
         if status_groups["completed"]:
-            st.subheader("✅ Completed Episodes")
+            st.subheader("Completed Episodes")
             for episode in status_groups["completed"]:
                 with st.container(border=True):
                     col1, col2, col3 = st.columns([3, 1, 1])
@@ -1143,11 +1141,11 @@ with episodes_tab:
                             )
 
                     with col2:
-                        st.markdown(f"{get_status_emoji('completed')} Complete")
+                        st.markdown("Complete")
 
                     with col3:
                         if st.button(
-                            "🗑️ Delete",
+                            "Delete",
                             key=f"del_episode_{episode['id']}",
                             help="Delete episode and audio file",
                         ):
@@ -1161,7 +1159,7 @@ with episodes_tab:
                         st.error(f"Could not load audio: {str(e)}")
 
                 # Episode details in separate expanders
-                with st.expander(f"🎭 Profiles - {episode['name']}", expanded=False):
+                with st.expander(f"Profiles - {episode['name']}", expanded=False):
                     if episode.get("briefing"):
                         st.text_area(
                             "Briefing Used:",
@@ -1173,7 +1171,7 @@ with episodes_tab:
 
                     # Show episode profile info
                     if episode.get("episode_profile"):
-                        st.subheader("📺 Episode Profile")
+                        st.subheader("Episode Profile")
                         ep_profile = episode["episode_profile"]
                         st.write(f"**Name:** {ep_profile.get('name', 'Unknown')}")
                         st.write(
@@ -1191,7 +1189,7 @@ with episodes_tab:
 
                     # Show speaker configuration
                     if episode.get("speaker_profile"):
-                        st.subheader("🎤 Speaker Profile")
+                        st.subheader("Speaker Profile")
                         sp_profile = episode["speaker_profile"]
                         st.write(f"**Name:** {sp_profile.get('name', 'Unknown')}")
                         st.write(
@@ -1217,7 +1215,7 @@ with episodes_tab:
                     # Show transcript if available
                     if episode.get("transcript"):
                         with st.expander(
-                            f"📄 Transcript - {episode['name']}", expanded=False
+                            f"Transcript - {episode['name']}", expanded=False
                         ):
                             transcript_data = episode["transcript"]
                             if (
@@ -1231,13 +1229,13 @@ with episodes_tab:
                     # Show outline if available
                     if episode.get("outline"):
                         with st.expander(
-                            f"📋 Outline - {episode['name']}", expanded=False
+                            f"Outline - {episode['name']}", expanded=False
                         ):
                             st.json(episode["outline"])
 
         # Display failed episodes
         if status_groups["failed"]:
-            st.subheader("❌ Failed Episodes")
+            st.subheader("Failed Episodes")
             for episode in status_groups["failed"]:
                 with st.container(border=True):
                     col1, col2 = st.columns([3, 1])
@@ -1253,7 +1251,7 @@ with episodes_tab:
                             )
 
                     with col2:
-                        st.markdown(f"{get_status_emoji('failed')} Failed")
+                        st.markdown("Failed")
 
                     # Show error information
                     st.error(
@@ -1262,7 +1260,7 @@ with episodes_tab:
 
         # Display pending episodes
         if status_groups["pending"]:
-            st.subheader("⏳ Pending Episodes")
+            st.subheader("Pending Episodes")
             for episode in status_groups["pending"]:
                 with st.container(border=True):
                     col1, col2 = st.columns([3, 1])
@@ -1278,7 +1276,7 @@ with episodes_tab:
                             )
 
                     with col2:
-                        st.markdown(f"{get_status_emoji('pending')} Pending")
+                        st.markdown("Pending")
 
 # Get available providers and models using API service
 
@@ -1310,7 +1308,7 @@ if len(text_models) == 0:
 
 with templates_tab:
     # Header section with explanatory content
-    st.header("📺 Episode Templates")
+    st.header("Episode Templates")
 
     # Explanatory header about relationships and workflow
     st.markdown("""

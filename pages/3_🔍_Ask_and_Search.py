@@ -10,7 +10,7 @@ from pages.stream_app.utils import convert_source_references, setup_page
 # Initialize service instances
 models_service = ModelsService()
 
-setup_page("🔍 Search")
+setup_page("Search")
 
 ask_tab, search_tab = st.tabs(["Ask Your Knowledge Base (beta)", "Search"])
 
@@ -113,7 +113,7 @@ with ask_tab:
 
 with search_tab:
     with st.container(border=True):
-        st.subheader("🔍 Search")
+        st.subheader("Search")
         st.caption("Search your knowledge base for specific keywords or concepts")
         search_term = st.text_input("Search", "")
         if not embedding_model:

@@ -10,7 +10,7 @@ from pages.stream_app.note import add_note, note_card
 from pages.stream_app.source import add_source, source_card
 from pages.stream_app.utils import setup_page, setup_stream_state
 
-setup_page("📒 Open Notebook", only_check_mandatory_models=True)
+setup_page("Notebooks", only_check_mandatory_models=True)
 
 
 def notebook_header(current_notebook: Notebook):
@@ -19,11 +19,11 @@ def notebook_header(current_notebook: Notebook):
     """
     c1, c2, c3 = st.columns([8, 2, 2])
     c1.header(current_notebook.name)
-    if c2.button("Back to the list", icon="🔙"):
+    if c2.button("Back to the list"):
         st.session_state["current_notebook_id"] = None
         st.rerun()
 
-    if c3.button("Refresh", icon="🔄"):
+    if c3.button("Refresh"):
         st.rerun()
     current_description = current_notebook.description
     with st.expander(
@@ -38,22 +38,22 @@ def notebook_header(current_notebook: Notebook):
             placeholder="Add as much context as you can as this will be used by the AI to generate insights.",
         )
         c1, c2, c3 = st.columns([1, 1, 1])
-        if c1.button("Save", icon="💾", key="edit_notebook"):
+        if c1.button("Save", key="edit_notebook"):
             current_notebook.name = notebook_name
             current_notebook.description = notebook_description
             notebook_service.update_notebook(current_notebook)
             st.rerun()
         if not current_notebook.archived:
-            if c2.button("Archive", icon="🗃️"):
+            if c2.button("Archive"):
                 current_notebook.archived = True
                 notebook_service.update_notebook(current_notebook)
-                st.toast("Notebook archived", icon="🗃️")
+                st.toast("Notebook archived")
         else:
-            if c2.button("Unarchive", icon="🗃️"):
+            if c2.button("Unarchive"):
                 current_notebook.archived = False
                 notebook_service.update_notebook(current_notebook)
-                st.toast("Notebook unarchived", icon="🗃️")
-        if c3.button("Delete forever", type="primary", icon="☠️"):
+                st.toast("Notebook unarchived")
+        if c3.button("Delete forever", type="primary"):
             notebook_service.delete_notebook(current_notebook)
             st.session_state["current_notebook_id"] = None
             st.rerun()
@@ -79,14 +79,14 @@ def notebook_page(current_notebook: Notebook):
         sources_tab, notes_tab = st.columns(2)
         with sources_tab:
             with st.container(border=True):
-                if st.button("Add Source", icon="➕"):
+                if st.button("Add Source"):
                     add_source(current_notebook.id)
                 for source in sources:
                     source_card(source=source, notebook_id=current_notebook.id)
 
         with notes_tab:
             with st.container(border=True):
-                if st.button("Write a Note", icon="📝"):
+                if st.button("Write a Note"):
                     add_note(current_notebook.id)
                 for note in notes:
                     note_card(note=note, notebook_id=current_notebook.id)
@@ -118,22 +118,22 @@ if st.session_state["current_notebook_id"]:
     notebook_page(current_notebook)
     st.stop()
 
-st.title("📒 My Notebooks")
+st.title("My Notebooks")
 st.caption(
     "Notebooks are a great way to organize your thoughts, ideas, and sources. You can create notebooks for different research topics and projects, to create new articles, etc. "
 )
 
-with st.expander("➕ **New Notebook**"):
+with st.expander("**New Notebook**"):
     new_notebook_title = st.text_input("New Notebook Name")
     new_notebook_description = st.text_area(
         "Description",
         placeholder="Explain the purpose of this notebook. The more details the better.",
     )
-    if st.button("Create a new Notebook", icon="➕"):
+    if st.button("Create a new Notebook"):
         notebook = notebook_service.create_notebook(
             name=new_notebook_title, description=new_notebook_description
         )
-        st.toast("Notebook created successfully", icon="📒")
+        st.toast("Notebook created successfully")
 
 notebooks = notebook_service.get_all_notebooks(order_by="updated desc")
 archived_notebooks = [nb for nb in notebooks if nb.archived]
@@ -144,7 +144,7 @@ for notebook in notebooks:
     notebook_list_item(notebook)
 
 if len(archived_notebooks) > 0:
-    with st.expander(f"**🗃️ {len(archived_notebooks)} archived Notebooks**"):
+    with st.expander(f"**{len(archived_notebooks)} archived Notebooks**"):
         st.write("ℹ Archived Notebooks can still be accessed and used in search.")
         for notebook in archived_notebooks:
             notebook_list_item(notebook)

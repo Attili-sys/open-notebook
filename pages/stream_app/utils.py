@@ -1,5 +1,7 @@
 import asyncio
 import re
+import base64
+import os
 from datetime import datetime
 from typing import List, Union
 
@@ -21,6 +23,44 @@ from open_notebook.utils import (
 
 def version_sidebar():
     with st.sidebar:
+        # Resolve logo source, prefer root-level logo.png if present
+        logo_path_candidates = [
+            "aljazeera_logo.jpeg",
+            "logo.png",
+            os.path.join("docs", "assets", "whilte_logo.png"),
+        ]
+        logo_bytes = None
+        logo_mime = "image/png"
+        for candidate in logo_path_candidates:
+            if os.path.exists(candidate):
+                try:
+                    with open(candidate, "rb") as f:
+                        logo_bytes = f.read()
+                    _, ext = os.path.splitext(candidate)
+                    ext = ext.lower()
+                    if ext in (".jpg", ".jpeg"):
+                        logo_mime = "image/jpeg"
+                    elif ext == ".svg":
+                        logo_mime = "image/svg+xml"
+                    else:
+                        logo_mime = "image/png"
+                    break
+                except Exception:
+                    pass
+
+        if logo_bytes:
+            encoded_logo = base64.b64encode(logo_bytes).decode("utf-8")
+            img_src = f"data:{logo_mime};base64,{encoded_logo}"
+            st.markdown(
+                f"""
+                <div style="display:flex;flex-direction:column;align-items:center;padding:12px 0 6px;">
+                    <img src="{img_src}" alt="Hikma" style="width:120px;max-width:72%;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.15);"/>
+                    <div style="margin-top:10px;font-weight:700;letter-spacing:.3px;opacity:.95;">Hikma</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.divider()
         try:
             current_version = get_installed_version("open-notebook")
         except Exception:
@@ -34,7 +74,7 @@ def version_sidebar():
         latest_version = get_version_from_github(
             "https://www.github.com/lfnovo/open-notebook", "main"
         )
-        st.write(f"Open Notebook: {current_version}")
+        st.write(f"Hikma: {current_version}")
         if compare_versions(current_version, latest_version) < 0:
             st.warning(
                 f"New version {latest_version} available. [Click here for upgrade instructions](https://github.com/lfnovo/open-notebook/blob/main/docs/SETUP.md#upgrading-open-notebook)"
@@ -183,6 +223,11 @@ def setup_page(
         )
     
     version_sidebar()
+
+
+def render_sidebar_navigation():
+    """Reverted: relying on default Streamlit sidebar navigation."""
+    pass
 
 
 def convert_source_references(text):

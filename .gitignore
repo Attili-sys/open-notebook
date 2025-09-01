@@ -1,4 +1,6 @@
 .env
+docker.env
+docker-compose.yml
 prompts/patterns/user/
 notebooks/
 data/

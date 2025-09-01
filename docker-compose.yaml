@@ -1,0 +1,27 @@
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    volumes:
+      - ./surreal_data:/mydata
+    command: start --log info --user root --pass root rocksdb:/mydata/mydatabase.db
+    pull_policy: always
+    user: root
+    restart: always
+
+  open_notebook:
+    image: lfnovo/open_notebook:latest
+    ports:
+      - "8080:8502"    # App at http://localhost:8080
+    env_file:
+      - ./docker.env   # <-- this loads AZURE_OPENAI_*, ELEVENLABS_API_KEY, and Surreal settings
+    depends_on:
+      - surrealdb
+    pull_policy: always
+    volumes:
+      - ./notebook_data:/app/data
+      # Mount local frontend for live iteration
+      - ./pages:/app/pages:ro
+      - ./app_home.py:/app/app_home.py:ro
+      - ./logo.png:/app/logo.png:ro
+      - ./aljazeera_logo.jpeg:/app/aljazeera_logo.jpeg:ro
+    restart: always

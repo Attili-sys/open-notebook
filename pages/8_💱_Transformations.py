@@ -5,9 +5,9 @@ from open_notebook.domain.transformation import DefaultPrompts, Transformation
 from pages.components.model_selector import model_selector
 from pages.stream_app.utils import setup_page
 
-setup_page("🧩 Transformations")
+setup_page("Transformations")
 
-transformations_tab, playground_tab = st.tabs(["🧩 Transformations", "🛝 Playground"])
+transformations_tab, playground_tab = st.tabs(["Transformations", "Playground"])
 
 
 if "transformations" not in st.session_state:
@@ -20,7 +20,7 @@ else:
     ]
 
 with transformations_tab:
-    st.header("🧩 Transformations")
+    st.header("Transformations")
 
     st.markdown(
         "Transformations are prompts that will be used by the LLM to process a source and extract insights, summaries, etc. "
@@ -36,7 +36,7 @@ with transformations_tab:
         if st.button("Save", key="save_default_prompt"):
             default_prompts.update()
             st.toast("Default prompt saved successfully!")
-    if st.button("Create new Transformation", icon="➕", key="new_transformation"):
+    if st.button("Create new Transformation", key="new_transformation"):
         new_transformation = transformations_service.create_transformation(
             name="New Transformation",
             title="New Transformation Title",
@@ -106,12 +106,11 @@ with transformations_tab:
                     with st.popover("Other actions"):
                         if st.button(
                             "Use in Playground",
-                            icon="🛝",
                             key=f"{transformation.id}_playground",
                         ):
                             st.stop()
                         if st.button(
-                            "Delete", icon="❌", key=f"{transformation.id}_delete"
+                            "Delete", key=f"{transformation.id}_delete"
                         ):
                             transformations_service.delete_transformation(transformation.id)
                             st.session_state.transformations.remove(transformation)
@@ -119,7 +118,7 @@ with transformations_tab:
                             st.rerun()
 
 with playground_tab:
-    st.title("🛝 Playground")
+    st.title("Playground")
 
     transformation = st.selectbox(
         "Pick a transformation",
